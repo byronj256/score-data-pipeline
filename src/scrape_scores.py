@@ -9,13 +9,13 @@ all_scores = []
 song_ids = []
 
 # Get song ids from songs.csv
-with open("csv/songs.csv", newline="", encoding="utf-8") as f:
+with open("data/songs.csv", newline="", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     for row in reader:
         song_ids.append(row["song_id"])
 
 # Create new csv for scores
-with open("csv/scores.csv", "w", newline="", encoding="utf-8") as f:
+with open("data/scores.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)
     writer.writeheader()
     
@@ -30,6 +30,9 @@ with open("csv/scores.csv", "w", newline="", encoding="utf-8") as f:
         while page <= page_count:
             
             url = f"http://www.dream-pro.info/~lavalse/LR2IR/search.cgi?mode=ranking&page={page}&bmsid={song_id}"
+            response = requests.get(url)
+            response.encoding = "shift_jis"
+            
             html = requests.get(url).text
             soup = BeautifulSoup(html, "html.parser")
             tables = soup.find_all("table")
